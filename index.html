@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CFX IP Finder</title>
+<style>
+  body {
+    background:#000;
+    color:#00ff9c;
+    font-family: monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+  }
+  .box {
+    border:1px solid red;
+    padding:20px;
+    width:400px;
+  }
+  input, button {
+    width:100%;
+    margin-top:10px;
+    background:#000;
+    color:#00ff9c;
+    border:1px solid #00ff9c;
+    padding:8px;
+    font-family: monospace;
+  }
+  .result {
+    margin-top:15px;
+    color:#ff3b3b;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h3>CFX Server IP Finder</h3>
+
+  <input id="cfx" placeholder="https://cfx.re/join/xxxxxx">
+  <button onclick="getIP()">Get IP:PORT</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+async function getIP() {
+  const input = document.getElementById("cfx").value.trim();
+  const code = input.split("/").pop();
+  const result = document.getElementById("result");
+
+  result.innerText = "Loading...";
+
+  try {
+    const res = await fetch(
+      `https://servers-frontend.fivem.net/api/servers/single/${code}`
+    );
+    const data = await res.json();
+
+    const ip = data.Data.connectEndPoints[0];
+
+    result.innerText = `IP: ${ip}`;
+  } catch (e) {
+    result.innerText = "Invalid CFX or server offline";
+  }
+}
+</script>
+
+</body>
+</html>
